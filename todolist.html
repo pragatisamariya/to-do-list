@@ -38,7 +38,7 @@
 
              for(let i=0;i<tasks.length;i++){
                 list.innerHTML+=
-                `<div> <input type="checkbox" ${tasks[i].completed?checked:""} onchange = "markComplete(${i},this)">
+                `<div> <input type="checkbox" ${tasks[i].completed?"checked":""} onchange = "markComplete(${i},this)">
                     ${tasks[i].name} 
                     </div>`;
              }
