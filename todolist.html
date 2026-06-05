@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-color: black;">
+         <h1 align="center" style="color: lawngreen;">To Do List</h1>
+         <br>
+<div style="text-align: center;">
+         <input type ="text" id ="task" placeholder="Enter Task"  style="   text-align:center; color:navy"  >
+         <button onclick="addTask()">Add</button>
+</div>
+        <br>
+         <input type ="text" id ="searchtask" placeholder="Search Task" onkeyup="searchTask()" style="display: block; margin:auto;  text-align:center; color:navy">
+        <br>
+         <div  style = "display:block; margin:auto; text-align: center;">
+         <button onclick="showTasks() ">All</button><button onclick="pending()">Pending</button>
+         <button onclick="completed()">Completed</button>
+         </div>
+
+         <div id="tasklist" style="text-align: center; color:white" ></div>
+         <script>
+            let tasks = [];
+            function addTask(){
+                 let  task = document.getElementById("task").value;
+                 tasks.push({
+                    name:task,
+                    completed:false
+                 });
+                 document.getElementById("task").value = "";
+            }
+
+            function showTasks(){
+             let list = document.getElementById("tasklist");
+             list.innerHTML="";
+
+             for(let i=0;i<tasks.length;i++){
+                list.innerHTML+=
+                `<div> <input type="checkbox" ${tasks[i].completed?checked:""} onchange = "markComplete(${i},this)">
+                    ${tasks[i].name} 
+                    </div>`;
+             }
+            }
+
+            function markComplete(index,checkbox){
+                tasks[index].completed = checkbox.checked;
+            }
+            function searchTask(){
+              let search =  document.getElementById("searchtask").value.toLowerCase();
+            let list = document.getElementById("tasklist");
+            list.innerHTML ="";
+            for(let task of tasks){
+                if(task.name.toLowerCase().includes(search)){
+
+                    list.innerHTML+=
+                    `<div> <input type="checkbox">${task.name} </div>`;
+                }
+            }
+            }
+
+            function completed(){
+                let list = document.getElementById("tasklist");
+                list.innerHTML ="";
+
+            for(let i=0;i<tasks.length;i++){
+                if(tasks[i].completed){
+                list.innerHTML += 
+                `<div> ${ tasks[i].name} </div>`;
+                }
+            }
+            }
+
+            function pending(){
+                let list = document.getElementById("tasklist");
+                list.innerHTML = "";
+
+             for(let i=0;i<tasks.length;i++){
+                if(!tasks[i].completed){
+                    list.innerHTML += 
+                    `<div> ${  tasks[i].name} </div>`;
+                }
+             }
+            }
+        </script>
+</body>
+</html>
