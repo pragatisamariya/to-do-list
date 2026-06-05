@@ -22,14 +22,17 @@
 
          <div id="tasklist" style="text-align: center; color:white" ></div>
          <script>
-            let tasks = [];
+            let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
             function addTask(){
                  let  task = document.getElementById("task").value;
                  tasks.push({
                     name:task,
                     completed:false
                  });
+                localstorage.setItem("tasks",JSON.stringify(tasks));
+                
                  document.getElementById("task").value = "";
+                
             }
 
             function showTasks(){
@@ -46,6 +49,8 @@
 
             function markComplete(index,checkbox){
                 tasks[index].completed = checkbox.checked;
+
+                localStorage.setItem("tasks",JSON.stringify(tasks));
             }
             function searchTask(){
               let search =  document.getElementById("searchtask").value.toLowerCase();
@@ -83,6 +88,8 @@
                 }
              }
             }
+
+             window.onload = showTasks;
         </script>
 </body>
 </html>
