@@ -25,13 +25,15 @@
             let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
             function addTask(){
                  let  task = document.getElementById("task").value;
+                 if(task.trim() === "") return;
                  tasks.push({
                     name:task,
                     completed:false
                  });
-                localstorage.setItem("tasks",JSON.stringify(tasks));
+                localStorage.setItem("tasks",JSON.stringify(tasks));
                 
                  document.getElementById("task").value = "";
+                showTasks();
                 
             }
 
@@ -56,40 +58,52 @@
               let search =  document.getElementById("searchtask").value.toLowerCase();
             let list = document.getElementById("tasklist");
             list.innerHTML ="";
-            for(let task of tasks){
-                if(task.name.toLowerCase().includes(search)){
-
-                    list.innerHTML+=
-                    `<div> <input type="checkbox">${task.name} </div>`;
-                }
-            }
-            }
-
-            function completed(){
-                let list = document.getElementById("tasklist");
-                list.innerHTML ="";
-
-            for(let i=0;i<tasks.length;i++){
-                if(tasks[i].completed){
-                list.innerHTML += 
-                `<div> ${ tasks[i].name} </div>`;
-                }
-            }
+           for(let i = 0; i < tasks.length; i++){
+    if(tasks[i].name.toLowerCase().includes(search)){
+        list.innerHTML += `
+        <div>
+            <input type="checkbox"
+                   ${tasks[i].completed ? "checked" : ""}
+                   onchange="markComplete(${i}, this)">
+            ${tasks[i].name}
+        </div>`;
+    }
+}
             }
 
-            function pending(){
-                let list = document.getElementById("tasklist");
-                list.innerHTML = "";
+           function completed(){
+    let list = document.getElementById("tasklist");
+    list.innerHTML ="";
 
-             for(let i=0;i<tasks.length;i++){
-                if(!tasks[i].completed){
-                    list.innerHTML += 
-                    `<div> ${  tasks[i].name} </div>`;
-                }
-             }
-            }
+    for(let i=0;i<tasks.length;i++){
+        if(tasks[i].completed){
+            list.innerHTML += `
+            <div>
+                <input type="checkbox" checked disabled>
+                ${tasks[i].name}
+            </div>`;
+        }
+    }
+}
 
-             window.onload = showTasks;
+           function pending(){
+    let list = document.getElementById("tasklist");
+    list.innerHTML = "";
+
+    for(let i=0;i<tasks.length;i++){
+        if(!tasks[i].completed){
+            list.innerHTML += `
+            <div>
+                <input type="checkbox" disabled>
+                ${tasks[i].name}
+            </div>`;
+        }
+    }
+}
+
+             window.onload = function(){
+                   tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+                 showTasks() ; };
         </script>
 </body>
 </html>
